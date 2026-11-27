@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seoul KR 首爾旅行手帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFCF6;--ink:#3E3A39;--coral:#F2A497;--yellow:#F6D27A;--aqua:#A8D3E6;--green:#B9DAA5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Huninn","Noto Sans TC","PingFang TC",sans-serif;line-height:1.6;font-size:16px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--ink);padding:env(safe-area-inset-top,0px) 8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;margin:8px 0;padding:4px 12px;border:3px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--paper)}
+nav a.on{background:var(--yellow)}
+main{max-width:640px;margin:0 auto;padding:calc(64px + env(safe-area-inset-top,0px)) 16px 40px}
+section{margin-top:28px}
+h2{font-size:22px;margin:0 0 12px;display:inline-block;background:var(--green);border:3px solid var(--ink);border-radius:999px;padding:2px 16px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:16px;margin-bottom:14px}
+.hero{background:var(--aqua);text-align:center;padding:12px 12px 20px;overflow:hidden}
+.hero svg{width:100%;height:auto;display:block}
+.hero h1{margin:4px 0 0;font-size:40px;letter-spacing:1px}
+.hero p{margin:0}
+.cd{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.cd div{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:6px 4px;min-width:64px}
+.cd b{display:block;font-size:26px;line-height:1.1}.cd span{font-size:12px}
+.flight{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
+.flight .t{font-size:24px;font-weight:700}.flight small{display:block;font-size:13px}
+.flight .mid{flex:1;font-size:12px}.flight .mid svg{width:100%;height:18px}
+.pill{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;margin-right:4px;background:var(--yellow)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.tabs button{flex:0 0 auto;font:inherit;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:4px 12px;text-align:center;cursor:pointer;line-height:1.3}
+.tabs button small{display:block;font-size:11px}
+.tabs button.on{background:var(--coral)}
+.tabs button:active{transform:scale(.94)}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.88) translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+.tl{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;border-left:3px dashed var(--ink)}
+.tl li{position:relative;margin-bottom:14px}
+.tl li:before{content:"";position:absolute;left:-22px;top:6px;width:16px;height:16px;border:3px solid var(--ink);border-radius:50%;background:var(--paper)}
+.tl li.must:before{background:var(--coral)}
+.tl .time{font-size:13px;background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:0 8px;display:inline-block}
+.tl .bx{border:3px solid var(--ink);border-radius:18px;padding:8px 12px;margin-top:4px}
+.tl h3{margin:0;font-size:17px}.tl p{margin:2px 0 0;font-size:14px}
+.tag{display:inline-block;font-size:12px;border:2px solid var(--ink);border-radius:999px;padding:0 8px;margin:4px 4px 0 0}
+.t-metro{background:var(--aqua)}.t-walk{background:var(--green)}.t-taxi{background:var(--yellow)}.t-air{background:var(--coral)}.t-bus{background:#fff}
+.must-b{background:var(--coral);border:2px solid var(--ink);border-radius:999px;font-size:12px;padding:0 8px;margin-left:6px;display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{border:3px solid var(--ink);border-radius:20px;padding:10px;font-size:14px}
+.mini h4{margin:0 0 2px;font-size:16px}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:2px dashed var(--ink);cursor:pointer}
+.ck:last-child{border:0}
+.ck input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;border:3px solid var(--ink);border-radius:9px;background:var(--paper);margin:0;display:grid;place-items:center}
+.ck input:checked{background:var(--green)}
+.ck input:checked:after{content:"";width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.ck input:checked+span{text-decoration:line-through;opacity:.55}
+.bar{height:16px;border:3px solid var(--ink);border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s}
+input.f,select.f{font:inherit;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 10px;width:100%}
+.big{font-size:26px;font-weight:700}
+a.tel{display:block;text-decoration:none;color:var(--ink);background:var(--coral);border:3px solid var(--ink);border-radius:20px;padding:10px 14px;margin-bottom:10px}
+a.tel b{font-size:22px}
+details{border:3px solid var(--ink);border-radius:20px;padding:8px 14px;margin-bottom:12px}
+summary{cursor:pointer;font-size:17px;font-weight:700;padding:2px 0}
+details ul{margin:8px 0 4px;padding-left:20px;font-size:14px}
+details li{margin-bottom:6px}
+.x{border:3px solid var(--ink);border-radius:20px;padding:10px 14px;margin-top:12px;font-size:14px}
+.x ol,.x ul{margin:4px 0 0;padding-left:20px}
+.x a{color:var(--ink)}
+.note{font-size:13px;opacity:.75}
+.float{animation:fl 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.float2{animation:fl 5.5s ease-in-out infinite reverse;transform-box:fill-box;transform-origin:center}
+.fly{animation:fy 9s linear infinite}
+.spin{animation:sp 30s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fy{0%{transform:translateX(-80px)}100%{transform:translateX(420px)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav id="nav">
+<a href="#home" class="on">首頁</a><a href="#plan">行程</a><a href="#spots">景點美食</a><a href="#lists">清單</a><a href="#tools">工具</a><a href="#info">資訊</a><a href="#sos">緊急</a>
+</nav>
+<main>
+<section id="home">
+<div class="card hero">
+<svg viewBox="0 0 360 210" role="img" aria-label="首爾手繪插圖：南山首爾塔、韓屋與飛機">
+<circle class="spin" cx="300" cy="44" r="22" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/>
+<g class="float"><path d="M40 52h70a16 16 0 0 0 0-32 20 20 0 0 0-38-4 18 18 0 0 0-32 36z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/></g>
+<g class="float2"><path d="M230 90h56a12 12 0 0 0 0-24 15 15 0 0 0-29-3 14 14 0 0 0-27 27z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/></g>
+<g class="fly" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 26 4 8h12l12 18z" fill="#A8D3E6"/><ellipse cx="42" cy="28" rx="34" ry="10" fill="#FFFCF6"/><path d="M36 32 52 52h10L54 32z" fill="#F2A497"/><path d="M62 21q12 2 14 8-2 5-12 6" fill="#F6D27A"/><circle cx="34" cy="26" r="3" fill="#A8D3E6"/><circle cx="44" cy="26" r="3" fill="#A8D3E6"/><circle cx="54" cy="26" r="3" fill="#A8D3E6"/></g>
+<path d="M-5 190 70 120q20-16 40 0l50 40 60-50q20-14 40 0l90 80z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/>
+<g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M246 100v-42M240 118h12l-2-18h-8z" fill="#FFFCF6"/>
+<path d="M246 58v-18" fill="none"/><circle cx="246" cy="86" r="9" fill="#F2A497"/>
+<path d="M232 118h28v10h-28z" fill="#F6D27A"/>
+<rect x="206" y="128" width="80" height="10" rx="5" fill="#FFFCF6"/>
+</g>
+<g stroke="#3E3A39" stroke-width="3" stroke-linejoin="round">
+<rect x="40" y="148" width="130" height="38" fill="#FFFCF6"/>
+<path d="M22 150q18 2 28-18h70q10 20 28 18l-14-24H36z" fill="#3E3A39"/>
+<path d="M30 148q30-8 40-30h60q10 22 40 30z" fill="#F2A497"/>
+<rect x="64" y="160" width="26" height="26" fill="#A8D3E6"/><rect x="120" y="160" width="26" height="26" fill="#A8D3E6"/>
+</g>
+<path d="M0 190h360v20H0z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/>
+<g class="float" fill="#F2A497" stroke="#3E3A39" stroke-width="2"><circle cx="318" cy="150" r="5"/><circle cx="330" cy="160" r="4"/><circle cx="20" cy="100" r="5"/></g>
+</svg>
+<h1>Seoul KR</h1>
+<p style="font-size:18px">2026.12.18 – 2026.12.23</p>
+<div class="cd" id="cd" aria-live="polite"><div><b id="d">–</b><span>天</span></div><div><b id="h">–</b><span>時</span></div><div><b id="m">–</b><span>分</span></div><div><b id="s">–</b><span>秒</span></div></div>
+</div>
+<div class="card">
+<span class="pill" style="background:var(--aqua)">去程</span> 12/18（五）　<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-5px" aria-hidden="true"><g stroke="#3E3A39" stroke-width="1.6" fill="#F2A497"><circle cx="12" cy="5.5" r="4"/><circle cx="18.3" cy="10.2" r="4"/><circle cx="15.9" cy="17.6" r="4"/><circle cx="8.1" cy="17.6" r="4"/><circle cx="5.7" cy="10.2" r="4"/></g><circle cx="12" cy="12" r="2.8" fill="#F6D27A" stroke="#3E3A39" stroke-width="1.6"/></svg> 中華航空
+<div class="flight"><div><div class="t">TPE</div><small>07:50</small></div><div class="mid">華航 CI160<svg viewBox="0 0 100 18"><path d="M2 9h84" stroke="#3E3A39" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="M88 3l9 6-9 6z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><div class="t">ICN</div><small>11:20</small></div></div>
+<p class="note" style="margin:8px 0 0">🛫 桃園機場第一航廈　🧳 每人托運 20kg</p>
+</div>
+<div class="card">
+<span class="pill" style="background:var(--coral)">回程</span> 12/23（三）　<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-5px" aria-hidden="true"><g stroke="#3E3A39" stroke-width="1.6" fill="#F2A497"><circle cx="12" cy="5.5" r="4"/><circle cx="18.3" cy="10.2" r="4"/><circle cx="15.9" cy="17.6" r="4"/><circle cx="8.1" cy="17.6" r="4"/><circle cx="5.7" cy="10.2" r="4"/></g><circle cx="12" cy="12" r="2.8" fill="#F6D27A" stroke="#3E3A39" stroke-width="1.6"/></svg> 中華航空
+<div class="flight"><div><div class="t">ICN</div><small>20:15</small></div><div class="mid">華航 CI163<svg viewBox="0 0 100 18"><path d="M2 9h84" stroke="#3E3A39" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="M88 3l9 6-9 6z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/></svg></div><div><div class="t">TPE</div><small>22:10</small></div></div>
+<p class="note" style="margin:8px 0 0">🛫 仁川機場第二航廈　🧳 每人托運 20kg</p>
+</div>
+</section>
+
+<section id="plan"><h2>每日行程</h2>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="day" class="card"></div>
+<p class="note">每天約 9:00 出門，以順序為主、不標時間，現場彈性調整。營業時間與公休日可能異動，出發前請再用 Naver Map／Google Maps 確認。</p>
+</section>
+
+<section id="spots"><h2>景點美食</h2>
+<details open><summary>🍢 望遠市場與延南洞</summary><ul><li>望遠市場：糖餅、炸雞、辣炒年糕、各式煎餅，傍晚前去最順。</li><li>備註：Mammoth 草莓牛奶、豬腳小姐，記得必去！</li><li>延南洞：京義線林蔭道散步、小咖啡廳與甜點店。</li></ul></details>
+<details><summary>🛒 樂天超市（首爾站店）攻略</summary><ul>
+<li>零食：蜂蜜奶油洋芋片、Homerun 巧克力球、Pepero、Choco Pie、各口味海苔脆片。</li>
+<li>泡麵：辛拉麵、炸醬麵、各式乾拌麵，整袋買最划算。</li>
+<li>飲品：柚子茶、人蔘茶、香蕉牛奶、燒酒與馬格利。</li>
+<li>水果：冬季草莓、濟州柑橘、柿子、水梨，挑小包裝方便帶回民宿。</li>
+<li>熟食與調味：現成小菜、泡菜、辣椒醬、麻油。</li>
+<li>結帳：帶護照辦退稅，單筆金額有門檻，請在櫃台詢問。</li></ul></details>
+<details><summary>🧴 Olive Young 必買</summary><ul>
+<li>保養：面膜、防曬、安瓶、護手霜、護唇膏。</li>
+<li>彩妝：Romand、Peripera、Clio 等韓系品牌的唇釉與眼影。</li>
+<li>保健食品與零食，單筆金額夠的話可辦退稅。</li>
+<li>安排：12/18 民宿路上就有一間、12/20 明洞、12/23 補貨。</li></ul></details>
+<details><summary>🛍️ 必逛必買</summary><ul>
+<li>明洞：美妝旗艦店與街頭小吃。</li>
+<li>東大門：夜間批發購物。</li>
+<li>廣藏市場：韓式棉被、乾貨與小吃。</li>
+<li>弘大、梨大：服飾、飾品與小物。</li>
+<li>聖水洞、新沙洞、狎鷗亭：選物店與潮牌。</li>
+<li>伴手禮：海苔、柚子茶、泡麵、紅蔘、辣椒粉。</li></ul></details>
+<details><summary>📸 大頭貼・人生四格</summary><ul>
+<li>人生四格：弘大、聖水、梨大一帶很多連鎖店，常見 Photoism、Haru Film、Life Four Cuts，建議白天錯開人潮。</li>
+<li>大頭貼：挑有道具與濾鏡的店，團體可選大尺寸。</li>
+<li>韓式證件照或形象照：江南與弘大有專業攝影棚，需預約。</li>
+<li>白天拍照點：梨大、弘大、北村、首爾林、新沙洞林蔭道。</li></ul></details>
+<details><summary>🍸 梨泰院夜晚</summary><ul>
+<li>Cakeshop：地下夜店型酒吧。</li>
+<li>Southside Parlor：美式餐酒館。</li>
+<li>Craftworks Taproom：精釀啤酒。</li>
+<li>漢密爾頓飯店後巷一帶：酒吧街，適合邊走邊挑。</li>
+<li>提醒：帶護照、結伴同行，營業時間與入場規定請先查。</li></ul></details>
+<details><summary>🍴 其他想吃</summary><ul>
+<li>人蔘雞湯、韓式炸雞配啤酒、烤肉、刀削麵、辣炒年糕。</li>
+<li>廣藏市場細節見 Day 4 的小抄。</li></ul></details>
+
+</section>
+
+<section id="lists"><h2>清單</h2>
+<div class="tabs" id="ltabs"></div>
+<div class="card"><div class="bar"><i id="bar"></i></div><div id="lst"></div></div>
+</section>
+
+<section id="tools"><h2>工具</h2>
+<div class="card">
+<b>韓元 ⇄ 台幣</b>
+<p class="note">匯率概估 1 TWD ≈ 39 KRW（38–40），請依當日匯率修改。</p>
+<label>匯率（1 TWD = ? KRW）<input class="f" id="rate" type="number" step="0.1" value="39" inputmode="decimal"></label>
+<div style="height:8px"></div>
+<label>韓元 KRW<input class="f" id="krw" type="number" placeholder="例如 10000" inputmode="numeric"></label>
+<div style="height:8px"></div>
+<label>台幣 TWD<input class="f" id="twd" type="number" placeholder="例如 500" inputmode="numeric"></label>
+</div>
+<div class="card"><b>常用韓文</b>
+<div class="grid" style="margin-top:8px">
+<div class="mini">你好<br><b>안녕하세요</b></div><div class="mini">謝謝<br><b>감사합니다</b></div>
+<div class="mini">多少錢？<br><b>얼마예요?</b></div><div class="mini">請給我這個<br><b>이거 주세요</b></div>
+<div class="mini">洗手間在哪？<br><b>화장실 어디예요?</b></div><div class="mini">不要辣<br><b>안 맵게 해주세요</b></div>
+</div></div>
+</section>
+
+<section id="info"><h2>資訊</h2>
+<div class="card"><b>🏠 住宿資訊</b>
+<p class="note">可直接點擊欄位修改，內容會存在這支手機。路線與房東指引見 Day 1。</p>
+<div id="hotel"></div></div>
+<div class="grid">
+<div class="mini" style="background:var(--aqua)"><h4>交通</h4>機場快線 AREX 直達首爾站；買 T-money 卡搭地鐵、公車。</div>
+<div class="mini" style="background:var(--yellow)"><h4>天氣</h4>12 月偏冷，日夜低溫約 −8～3°C，請洋蔥式穿搭。</div>
+<div class="mini" style="background:var(--green)"><h4>電壓</h4>220V、圓兩孔插頭（C/F 型），台灣插頭需轉接頭。</div>
+<div class="mini" style="background:var(--coral)"><h4>時差</h4>韓國比台灣快 1 小時。</div>
+</div>
+</section>
+
+<section id="sos"><h2>緊急</h2>
+<a class="tel" href="tel:112"><b>112</b><br>警察（韓國）</a>
+<a class="tel" href="tel:119"><b>119</b><br>消防・救護（韓國）</a>
+<a class="tel" href="tel:1330"><b>1330</b><br>韓國旅遊諮詢熱線（有中文）</a>
+<a class="tel" href="tel:+8000885 0885" style="background:var(--yellow)"><b>+800-0885-0885</b><br>外交部旅外國人急難救助全球免付費專線</a>
+<p class="note">出發前請再核對駐韓台北代表部的最新聯絡方式，並備份護照影本、保險資料。</p>
+</section>
+</main>
+
+<script>
+(function(){
+var MAP="https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EC%9A%B8+%EB%A7%88%ED%8F%AC%EA%B5%AC+%EC%97%B0%EB%82%A8%EB%8F%99+493-24";
+var DAYS=[
+{d:"12/18",w:"五",t:"抵達・包車・延南洞・望遠市場・樂天超市",x:'<div class="x" style="background:var(--aqua)"><b>🛂 仁川機場辦 SES 自動通關</b><ul><li>需本人持護照親辦，現場抽號碼牌，依指示拍照、按指紋，通常約 5 分鐘。</li><li>電話可填台灣手機；效期與護照相同，換新護照要重辦。</li><li>網友分享：第二航廈 2 樓政府行政中心（One-Stop Public Service）內有 Immigration Service，平日約 7:00–18:00。</li><li>也可在護照查驗區走「登錄外國人」通道，由現場人員引導。確切位置請以現場指標或韓國 SES 官網為準。</li></ul></div><div class="x" style="background:var(--yellow)"><b>🏠 民宿路線（弘大入口站 2 號出口）</b><p>包車通常可導航到附近，若停在大路邊，照房東指引步行：</p><ol><li>出站看到左邊「Twosome Place」。</li><li>經過 Twosome Place，離開三叉路口後穿過紅綠燈路口。</li><li>在 Mega Coffee 直走向右，左側會看到「Olive Young」，在 Olive Young 左轉後直走。</li><li>右手邊出現「Pizzapio」就左轉，即可看到房源建築。</li></ol><p>📍 延南洞 493-24 號 101　<a href="'+MAP+'" target="_blank" rel="noopener">開啟地圖</a></p><p>小提醒：還不能入住可先寄放行李；夜間住宅區請放低音量；路上會經過 Olive Young，可順手買。</p></div>',c:[
+["","TPE 起飛","華航 CI160，抵達仁川後辦 SES","air","機場"],
+["","入境・辦 SES","領行李、領預約的網卡","air","機場",1],
+["","包車前往民宿","不搭大眾交通，直接送到延南洞","taxi","包車"],
+["","找到民宿，寄放行李","未能入住先寄放","walk","步行"],
+["","延南洞散步","京義線林蔭道、小巧咖啡廳與選物店","walk","步行",1],
+["","望遠市場","糖餅、炸雞、辣炒年糕、煎餅。備註：Mammoth 草莓牛奶、豬腳小姐記得必去！","metro","地鐵",1],
+["","弘大街頭","街頭藝人、飾品與韓系小店","walk","步行"],
+["","首爾站樂天超市","補貨零食與水果，攻略見「景點美食」","air","AREX／計程車",1]]},
+{d:"12/19",w:"六",t:"奉恩寺・星空圖書館・新沙・狎鷗亭・聖水",x:'<div class="x" style="background:var(--green)"><b>🛕 奉恩寺攻略</b><ul><li>位在江南 COEX 旁，搭 9 號線奉恩寺站步行約 5–10 分鐘，和星空圖書館順路。</li><li>開放時間：我查到的資料沒有標示確切時段，沒看到限制，不過星空圖書館 10:30 才開門，所以約 9:00 先逛奉恩寺最順，進出前以現場告示為準。</li><li>早上人少安靜，看彌勒大佛，高樓與古寺的對比很好拍。</li><li>寺院是修行場所：穿著端莊、輕聲說話、進殿脫鞋，不要擋住禮佛的人。</li><li>冬天早晨偏冷，記得多穿；參訪規定以現場告示為準。</li></ul></div><div class="x" style="background:var(--coral)"><b>🎁 交換禮物小規則</b><ul><li>預算約 NT$1,000（約 ₩40,000）。</li><li>每人在韓國神不知鬼不覺準備一份，一定要 Made in Korea。</li><li>今年不提前抽籤，當天晚上才抽，要留意男女有別。</li><li>一樣有懲罰，不要送三角錐。</li></ul></div>',c:[
+["","奉恩寺","約 9:00 先到，人少安靜；資料未標示確切開放時間，以現場為準，攻略見下方","metro","地鐵",1],
+["","COEX 星空圖書館","每天 10:30 開門（至約 22:00），與奉恩寺相鄰，開門就進去拍書牆最不擁擠","walk","步行",1],
+["","午餐","COEX 一帶選擇多","walk","步行"],
+["","新沙洞林蔭道","街景小店與咖啡廳，白天拍照漂亮","metro","地鐵"],
+["","狎鷗亭羅德奧街","潮牌與美妝選物","walk","步行"],
+["","聖水洞","搭水仁・盆唐線可直達首爾林一帶；咖啡廳與快閃店，熱門店先抽號","metro","地鐵",1],
+["","聖水洞晚餐","可先買好交換禮物","walk","步行"],
+["","回民宿交換禮物","抽禮物前別偷看","metro","地鐵"]]},
+{d:"12/20",w:"日",t:"明洞・首爾塔・梨泰院",x:'<div class="x" style="background:var(--yellow)"><b>⚠️ 東大門日期提醒</b><p>12/20 是週日，不是週一；東大門批發商場週日常有店家休息，所以我把東大門移到 12/21（週一）晚上。</p></div>',c:[
+["","明洞逛街","美妝旗艦店與藥妝，Olive Young 明洞店必逛","metro","地鐵",1],
+["","明洞午餐","柳家辣炒雞排，或在明洞自行挑選","walk","步行"],
+["","南山首爾塔","搭公車或纜車上山，看日落與夜景","bus","公車",1],
+["","晚餐","烤肉或韓式炸雞","bus","公車"],
+["","梨泰院酒吧","酒吧推薦見「景點美食」，記得帶護照","taxi","計程車",1]]},
+{d:"12/21",w:"一",t:"景福宮・北村・廣藏・東大門",x:'<div class="x" style="background:var(--green)"><b>🥬 廣藏市場小抄</b><p>裸飯捲：元祖鮪魚起司裸飯捲（원조누드치즈김밥），在美食區，離鐘路 5 街站 7 號出口走路約 2–3 分鐘，旁邊有母女紫菜包飯 2 號店、順熙家綠豆煎餅。</p><p>刀削麵：故鄉刀削麵（고향칼국수），手切麵一碗約 ₩6,000–7,000。</p><p>生食：富村生牛肉（부촌육회）、肉膾姊妹家、昌信生拌牛肉；生魷魚／活章魚請在生食攤現場問。</p><p>棉被：88 號（9:00–18:30，有台灣店員）、167 號（9:00–18:00）、128 號，約 ₩60,000 起，可真空壓縮或寄回台灣，建議傍晚前去、帶現金、先比價。休息日各攤不同，當天確認。</p></div><div class="x" style="background:var(--aqua)"><b>🌙 東大門怎麼排</b><p>建議晚上 8 點左右再去，逛到 11 點前回；批發店晚上才開得齊，DDP 夜景也最漂亮。</p><p>廣藏結束後先回民宿放戰利品，中間有 2–3 小時可休息，或挑一個：延南洞咖啡廳下午茶、足部按摩、補拍人生四格。</p></div>',c:[
+["","景福宮","穿韓服免門票；冬季約 9:00–17:00（週二休）","metro","地鐵",1],
+["","北村韓屋村","保持安靜、拍照留意居民","walk","步行",1],
+["","廣藏市場午餐","裸飯捲、刀削麵、綠豆煎餅、生牛肉、生魷魚","bus","公車",1],
+["","廣藏買棉被","先逛一圈比價","walk","步行",1],
+["","回民宿放戰利品・休息","自由安排，見下方建議","metro","地鐵"],
+["","東大門 DDP 與批發商場","週一晚間店家與人潮狀態最好","metro","地鐵",1]]},
+{d:"12/22",w:"二",t:"梨大・延世大・弘大・聖誕市集",x:'<div class="x" style="background:var(--coral)"><b>🎄 12 月首爾聖誕市集（挑一個）</b><ul><li>光化門聖誕市集：12/11–1/10，免費，傍晚約 17:30 開、到約 22:30，天黑後最美；5 號線光化門站。</li><li>清溪川首爾燈節：12/11 起到 1/31，免費，沿河散步，與光化門順路。</li><li>新世界百貨本店聖誕市集與燈飾：明洞，約 10/30–12/28，免費。</li><li>樂天小鎮聖誕市集：蠶室，約 11/19–1/3，可能需預約。</li><li>現代百貨首爾店聖誕村：汝矣島，約 11/10–12/31，需預約。</li><li>日期與開放時間為網路資料，出發前請再確認。</li></ul></div><div class="x" style="background:var(--aqua)"><b>💆 醫美／保養</b><p>有預約的成員請確認時段與術後注意事項；術後建議避開汗蒸幕、泡湯等高溫場所，依醫師指示。</p></div><div class="x" style="background:var(--yellow)"><b>🧭 還有哪些韓國必去（可替換）</b><ul><li>汗蒸幕（冬天特別適合，醫美成員請先問醫師）。</li><li>益善洞韓屋巷、西村、通仁市場。</li><li>國立中央博物館（免費、室內）。</li><li>昌德宮後苑（需預約）。</li><li>新世界百貨本店聖誕燈飾，離明洞很近。</li><li>DMZ 一日團（需整天、要預約）。</li></ul></div>',c:[
+["","梨大商圈","白天拍照漂亮，也可拍人生四格","metro","地鐵",1],
+["","午餐","梨大／新村一帶","walk","步行"],
+["","延世大・新村","校園與街區散步，延續梨大的拍照路線","walk","步行",1],
+["","弘大延續","弘大街頭與小店繼續逛","walk","步行"],
+["","醫美／保養（有預約的成員）","時間與地點自行填寫","walk","步行"],
+["","聖誕市集（自選）","醫美結束後挑一個，清單見下方","metro","地鐵",1]]},
+{d:"12/23",w:"三",t:"最後採買・返程",c:[
+["","延南洞早午餐","整理行李，11:00 前辦退房","walk","步行"],
+["","最後採買","Olive Young、超商零食補貨","walk","步行"],
+["","出發往仁川機場","AREX 或預約的包車","air","AREX／包車"],
+["","退稅・寄放伴手禮","辦理退稅要留時間","air","機場"],
+["","辦理報到","華航回程在第二航廈，起飛前 3 小時到","air","機場",1],
+["","ICN 起飛","華航 CI163，22:10 抵達 TPE","air","機場",1]]}];
+var TAGC={metro:"t-metro",walk:"t-walk",taxi:"t-taxi",air:"t-air",bus:"t-bus"};
+var tabs=document.getElementById("tabs"),day=document.getElementById("day");
+function showDay(i){
+ [].forEach.call(tabs.children,function(b,k){b.classList.toggle("on",k===i);b.setAttribute("aria-selected",k===i)});
+ var D=DAYS[i],h='<h3 style="margin:0 0 10px">Day '+(i+1)+' · '+D.t+'</h3><ul class="tl">';
+ D.c.forEach(function(x){h+='<li class="'+(x[5]?'must':'')+'">'+(x[0]?'<span class="time">'+x[0]+'</span>':"")+'<div class="bx"><h3>'+x[1]+(x[5]?'<span class="must-b">必去</span>':'')+'</h3><p>'+x[2]+'</p><span class="tag '+TAGC[x[3]]+'">'+x[4]+'</span></div></li>'});
+ day.innerHTML=h+'</ul>'+(D.x||"");day.classList.remove("pop");void day.offsetWidth;day.classList.add("pop");
+}
+DAYS.forEach(function(D,i){var b=document.createElement("button");b.setAttribute("role","tab");b.innerHTML='Day '+(i+1)+'<small>'+D.d+'（'+D.w+'）</small>';b.onclick=function(){showDay(i)};tabs.appendChild(b)});
+showDay(0);
+
+
+var L={
+"出發前":["確認護照效期（6 個月以上）","確認入境規定（K-ETA／電子入境卡；辦 SES 者免填入境卡）","訂好機場快線／網卡／eSIM","兌換韓元、準備海外刷卡","購買旅遊保險","備份護照與訂房資料","下載地圖與翻譯 App","線上報到 CI160"],
+"行李":["護照、錢包、手機","保暖外套、發熱衣、圍巾手套","好走的防滑鞋","充電器、行動電源（隨身）","轉接頭（圓兩孔）","個人藥品、保濕乳液護唇膏","購物用折疊袋"],
+"待辦":["預約韓國當地機場包車接送（12/18 去程、12/23 回程）","抵達仁川後辦理 SES 自動通關","預約醫美／保養時段（12/22）","預約韓服體驗（景福宮）","準備交換禮物（韓國製、約 NT$1,000）","預訂熱門餐廳","安排伴手禮名單","行前一天再看天氣"]};
+var cur="出發前",lt=document.getElementById("ltabs"),lst=document.getElementById("lst"),bar=document.getElementById("bar");
+function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function renderL(){
+ var items=L[cur],done=0,h="";
+ items.forEach(function(t,i){var on=st("seoul:"+cur+i)==="1";if(on)done++;h+='<label class="ck"><input type="checkbox" data-i="'+i+'"'+(on?" checked":"")+'><span>'+t+'</span></label>'});
+ lst.innerHTML=h;bar.style.width=Math.round(done/items.length*100)+"%";
+ [].forEach.call(lt.children,function(b){b.classList.toggle("on",b.textContent===cur)});
+ [].forEach.call(lst.querySelectorAll("input"),function(c){c.onchange=function(){st("seoul:"+cur+c.dataset.i,c.checked?"1":"0");renderL()}});
+}
+Object.keys(L).forEach(function(k){var b=document.createElement("button");b.textContent=k;b.onclick=function(){cur=k;renderL()};lt.appendChild(b)});
+renderL();
+
+var hotel=document.getElementById("hotel");
+[["住宿","hn","延南洞民宿"],["地址","ha","首爾市麻浦區延南洞 493-24 號 101"],["入住／退房","hc","12/18 入住　12/23 退房（未能入住可先寄放行李）"],["訂房編號","hb",""]].forEach(function(f){
+ var l=document.createElement("label");l.innerHTML=f[0]+'<input class="f" placeholder="點此填寫">';var i=l.firstChild.nextSibling;
+ i.value=st("seoul:"+f[1])||f[2]||"";i.oninput=function(){st("seoul:"+f[1],i.value)};hotel.appendChild(l);hotel.appendChild(document.createElement("div")).style.height="8px"});
+
+var r=document.getElementById("rate"),k=document.getElementById("krw"),t=document.getElementById("twd");
+k.oninput=function(){t.value=k.value&&+r.value?Math.round(k.value/r.value):""};
+t.oninput=function(){k.value=t.value?Math.round(t.value*r.value):""};
+r.oninput=k.oninput;
+
+var target=new Date("2026-12-18T07:50:00+08:00");
+function tick(){
+ var ms=target-new Date();
+ if(ms<=0){document.getElementById("cd").innerHTML='<div style="min-width:200px"><b>出發囉！</b></div>';return}
+ var s=Math.floor(ms/1000);
+ document.getElementById("d").textContent=Math.floor(s/86400);
+ document.getElementById("h").textContent=Math.floor(s%86400/3600);
+ document.getElementById("m").textContent=Math.floor(s%3600/60);
+ document.getElementById("s").textContent=s%60;
+}
+tick();setInterval(tick,1000);
+
+var links=[].slice.call(document.querySelectorAll("#nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+window.addEventListener("scroll",function(){
+ var y=window.scrollY+120,idx=0;secs.forEach(function(s,i){if(s.offsetTop<=y)idx=i});
+ links.forEach(function(a,i){a.classList.toggle("on",i===idx)});
+ links[idx].scrollIntoView({block:"nearest",inline:"center"});
+},{passive:true});
+})();
+</script>
+</body>
+</html>
